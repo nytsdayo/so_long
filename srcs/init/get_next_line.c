@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../includes/games.h"
+#include "games.h"
 
 void	*return_null_and_free(char *char_a, char *char_b);
 char	*ft_readline(int fd);

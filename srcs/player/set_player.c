@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../includes/games.h"
+#include "games.h"
 
 void	set_player(t_game *game)
 {

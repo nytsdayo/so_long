@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../includes/games.h"
+#include "games.h"
 
 char	**read_map(char *filename)
 {

@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../includes/games.h"
+#include "games.h"
 
 void	what_is_press_key(int keycode, t_position *move)
 {

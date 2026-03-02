@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../includes/games.h"
+#include "games.h"
 
 void	*set_image(t_game *game, char *path, t_position *ptrs)
 {

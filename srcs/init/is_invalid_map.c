@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../includes/games.h"
+#include "games.h"
 
 char	**copy_map(char **map);
 int		is_not_outwall(t_position pos, char **map);

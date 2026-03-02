@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../includes/games.h"
+#include "games.h"
 
 t_assets	set_images(t_game *game);
 void		draw_map(t_game *game, t_assets assets);

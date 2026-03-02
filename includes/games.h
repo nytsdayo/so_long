@@ -12,9 +12,8 @@
 
 #ifndef GAMES_H
 # define GAMES_H
-# include "../Libft/libft.h"
-# include "../ft_printf/ft_printf.h"
-# include "../minilibx/mlx.h"
+# include "libft.h"
+# include "mlx.h"
 # include "struct.h"
 # include <fcntl.h>
 # include <stdio.h>
@@ -40,6 +39,8 @@
 # define GOAL_PATH "./assets/goal/goal.xpm"
 # define COLLECTIBLE_PATH "./assets/collect/collect.xpm"
 
+// utils/put_error.c
+void	put_error(char *message);
 // init/init.c
 void	exit_game(t_game *game);
 int		exit_success_game(t_game *game);

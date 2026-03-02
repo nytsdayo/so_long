@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../includes/games.h"
+#include "games.h"
 
 void	free_map(char **map);
 
@@ -42,21 +42,21 @@ void	exit_game(t_game *game)
 
 int	exit_success_game(t_game *game)
 {
-	ft_printf("CLEAR!!!\n");
+	write(1, "CLEAR!!!\n", 9);
 	exit_game(game);
 	exit(EXIT_SUCCESS);
 }
 
 int	exit_failure_game(t_game *game)
 {
-	ft_printf("GAME OVER!!!\n");
+	write(1, "GAME OVER!!!\n", 13);
 	exit_game(game);
 	exit(EXIT_SUCCESS);
 }
 
 int	exit_error_game(t_game *game, char *message)
 {
-	ft_putstr_fd(message, 2);
+	put_error(message);
 	exit_game(game);
 	exit(EXIT_FAILURE);
 }

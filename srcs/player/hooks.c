@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../includes/games.h"
+#include "games.h"
 
 int		key_press(int keycode, t_game *game);
 void	move_player(t_game *game, int keycode, t_position *pos);
@@ -49,7 +49,9 @@ void	move_player(t_game *game, int keycode, t_position *pos)
 				pos->y);
 		draw_image(game, *pos, game->map.assets.player);
 		game->player.cnt_moves++;
-		ft_printf("cnt_moves: %d\n", game->player.cnt_moves);
+		ft_putstr_fd("cnt_moves: ", 1);
+		ft_putnbr_fd(game->player.cnt_moves, 1);
+		ft_putchar_fd('\n', 1);
 		if (goal_check(game, pos->x, pos->y))
 			exit_success_game(game);
 	}

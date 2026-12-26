@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "games.h"
+#include "map_internal.h"
 
 int	parse_map(t_map *map, char *path)
 {

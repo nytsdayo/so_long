@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "games.h"
+#include "map_internal.h"
 
 static int	has_invalid_count(char **map)
 {

@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "games.h"
+#include "graphics_internal.h"
 
 void	draw_image(t_game *game, t_position pos, void *image)
 {

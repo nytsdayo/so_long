@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "games.h"
+#include "game_internal.h"
 
 static int	has_ber_extension(char *path)
 {

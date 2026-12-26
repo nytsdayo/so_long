@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "games.h"
+#include "utils.h"
 
 int	ft_count_char(const char *s, char c)
 {

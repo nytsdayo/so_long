@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "games.h"
+#include "player_internal.h"
 
 static int	step_point(t_position *point, int keycode)
 {

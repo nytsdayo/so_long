@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "games.h"
+#include "map_internal.h"
 
 static char	**grow_map(char **map, int size)
 {

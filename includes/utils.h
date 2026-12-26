@@ -27,13 +27,13 @@ char	*ft_strjoin(char const *s1, char const *s2);
 // memory
 void	*ft_calloc(size_t count, size_t size);
 void	*ft_memset(void *s, int c, size_t n);
-void	*ft_memcpy(void *dst, const void *src, size_t n);
 void	*ft_realloc(void *ptr, size_t old_size, size_t new_size);
 
 // output
 void	ft_putchar_fd(char c, int fd);
 void	ft_putstr_fd(char *s, int fd);
 void	ft_putnbr_fd(int n, int fd);
+void	put_error(char *message);
 
 // count
 size_t	ft_cnt_row(char **str);

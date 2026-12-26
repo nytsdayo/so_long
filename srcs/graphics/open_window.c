@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "games.h"
+#include "graphics_internal.h"
 
 static int	create_window(t_game *game)
 {

@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "games.h"
+#include "game_internal.h"
 
 static int	handle_key(int keycode, t_game *game)
 {

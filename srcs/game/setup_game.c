@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "games.h"
+#include "game_internal.h"
 
 void	setup_game(t_game *game)
 {

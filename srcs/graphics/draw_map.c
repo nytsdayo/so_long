@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "games.h"
+#include "graphics_internal.h"
 
 static void	*get_tile_image(void **images, char tile)
 {

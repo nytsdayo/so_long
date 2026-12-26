@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "games.h"
+#include "graphics_internal.h"
 
 static void	destroy_images(void *mlx, void **images)
 {

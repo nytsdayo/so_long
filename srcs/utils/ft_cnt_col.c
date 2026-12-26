@@ -25,6 +25,5 @@ size_t	ft_cnt_col(char **strs)
 			return (0);
 		cnt++;
 	}
-	cnt++;
 	return (top);
 }

@@ -14,16 +14,8 @@
 
 static void	*return_null_and_free(char *char_a, char *char_b)
 {
-	if (char_a)
-	{
-		free(char_a);
-		char_a = NULL;
-	}
-	if (char_b)
-	{
-		free(char_b);
-		char_b = NULL;
-	}
+	free(char_a);
+	free(char_b);
 	return (NULL);
 }
 

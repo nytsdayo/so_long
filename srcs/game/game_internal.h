@@ -16,5 +16,7 @@
 # include "mlx.h"
 # define KEY_ESC 65307
 # define EVENT_CLOSE 17
+# define MSG_EXIT "Exit game\n"
+# define MSG_GAME_OVER "GAME OVER!!!\n"
 
 #endif

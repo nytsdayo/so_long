@@ -18,5 +18,7 @@
 # define KEY_A 97
 # define KEY_S 115
 # define KEY_D 100
+# define MSG_MOVES "cnt_moves: "
+# define MSG_CLEAR "CLEAR!!!\n"
 
 #endif

@@ -23,7 +23,8 @@ int	main(int argc, char **argv)
 	if (!body)
 		return (EXIT_FAILURE);
 	game.map = get_map(body);
-	open_window(&game);
+	if (open_window(&game))
+		return (EXIT_FAILURE);
 	setup_game(&game);
 	set_hooks(&game);
 	run_game(&game);

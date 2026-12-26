@@ -15,6 +15,7 @@
 # include "games.h"
 # include "mlx.h"
 # define TILE_SIZE 128
+# define WINDOW_TITLE "so_long"
 # define WALL_PATH "./assets/wall/wall.xpm"
 # define FLOOR_PATH "./assets/floor/floor.xpm"
 # define PLAYER_PATH "./assets/players/player.xpm"

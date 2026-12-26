@@ -15,6 +15,7 @@ PARSE_SRCS = parse/get_next_line.c \
 	parse/read_map.c
 
 GAME_SRCS = game/exit_game.c \
+	game/free_game.c \
 	game/run_game.c \
 	game/set_hooks.c \
 	game/setup_game.c

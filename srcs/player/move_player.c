@@ -42,9 +42,9 @@ static void	redraw_left_tile(t_game *game, t_position point)
 
 static void	print_moves(int cnt_moves)
 {
-	ft_putstr_fd("cnt_moves: ", 1);
-	ft_putnbr_fd(cnt_moves, 1);
-	ft_putchar_fd('\n', 1);
+	ft_putstr_fd(MSG_MOVES, STDOUT_FILENO);
+	ft_putnbr_fd(cnt_moves, STDOUT_FILENO);
+	ft_putchar_fd('\n', STDOUT_FILENO);
 }
 
 void	move_player(t_game *game, int keycode)
@@ -70,7 +70,7 @@ void	move_player(t_game *game, int keycode)
 	print_moves(game->player.cnt_moves);
 	if (*tile == GOAL && game->player.cnt_collectibles == 0)
 	{
-		ft_putstr_fd("CLEAR!!!\n", 1);
+		ft_putstr_fd(MSG_CLEAR, STDOUT_FILENO);
 		exit_game(game, EXIT_SUCCESS);
 	}
 }

@@ -16,7 +16,7 @@ static int	handle_key(int keycode, t_game *game)
 {
 	if (keycode == KEY_ESC)
 	{
-		ft_putstr_fd("Exit game\n", 1);
+		ft_putstr_fd(MSG_EXIT, STDOUT_FILENO);
 		exit_game(game, EXIT_SUCCESS);
 	}
 	move_player(game, keycode);
@@ -25,7 +25,7 @@ static int	handle_key(int keycode, t_game *game)
 
 static int	handle_close(t_game *game)
 {
-	ft_putstr_fd("GAME OVER!!!\n", 1);
+	ft_putstr_fd(MSG_GAME_OVER, STDOUT_FILENO);
 	exit_game(game, EXIT_SUCCESS);
 	return (0);
 }

@@ -19,15 +19,16 @@ static int	create_window(t_game *game)
 	if (!game->mlx)
 		return (put_error(ERR_MLX_INIT), 1);
 	game->win = mlx_new_window(game->mlx, game->map.width * TILE_SIZE,
-			game->map.height * TILE_SIZE, "so_long");
+			game->map.height * TILE_SIZE, WINDOW_TITLE);
 	if (!game->win)
 		return (put_error(ERR_CREATE_WINDOW), 1);
 	return (0);
 }
 
-void	open_window(t_game *game)
+int	open_window(t_game *game)
 {
 	ft_memset(game->images, 0, sizeof(game->images));
 	if (create_window(game) || load_images(game->mlx, game->images))
-		exit_game(game, EXIT_FAILURE);
+		return (free_game(game), 1);
+	return (0);
 }

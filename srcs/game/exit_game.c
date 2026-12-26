@@ -14,7 +14,6 @@
 
 void	exit_game(t_game *game, int status)
 {
-	free_map(game->map.body);
-	destroy_graphics(game);
+	free_game(game);
 	exit(status);
 }

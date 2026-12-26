@@ -18,6 +18,7 @@
 #  define BUFFER_SIZE 42
 # endif
 # define VISITED ','
+# define MAP_EXTENSION ".ber"
 # define ERR_USAGE "Error\nUsage: ./so_long <mappath>\n"
 # define ERR_EXTENSION "Error\nInvalid file extension\n"
 # define ERR_READ_MAP "Error\nFailed to read map\n"

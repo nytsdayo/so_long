@@ -275,6 +275,14 @@ def test_wall(game):
     game.check_screen()
 
 
+def test_other_key(game):
+    for keysym in ("q", "x", "space", "Up"):
+        game.tap(keysym)
+    time.sleep(0.2)
+    check(game.output() == "", f"反応した: {game.output()!r}")
+    game.check_screen()
+
+
 def test_collect(game):
     for key in "dda":
         game.move(key)
@@ -357,6 +365,7 @@ def main():
     tests = [
         ("WASD で上下左右に動く", test_wasd, SMALL),
         ("壁には進めない", test_wall, SMALL),
+        ("ほかのキーには反応しない", test_other_key, SMALL),
         ("C を取ると床になる", test_collect, SMALL),
         ("C が残っていると E で終わらない", test_goal_before_collect, SMALL),
         ("ESC で終了する", test_escape, SMALL),

@@ -12,17 +12,24 @@
 
 #include "games.h"
 
-static t_position	get_next_point(t_position point, int keycode)
+static int	step_point(t_position *point, int keycode)
 {
-	if (keycode == KEY_W)
-		point.y--;
-	else if (keycode == KEY_S)
-		point.y++;
-	else if (keycode == KEY_A)
-		point.x--;
-	else if (keycode == KEY_D)
-		point.x++;
-	return (point);
+	static int			keys[DIRECTIONS] = {KEY_W, KEY_A, KEY_S, KEY_D};
+	static t_position	steps[DIRECTIONS] = {{0, -1}, {-1, 0}, {0, 1}, {1, 0}};
+	int					i;
+
+	i = 0;
+	while (i < DIRECTIONS)
+	{
+		if (keys[i] == keycode)
+		{
+			point->x += steps[i].x;
+			point->y += steps[i].y;
+			return (1);
+		}
+		i++;
+	}
+	return (0);
 }
 
 static void	redraw_left_tile(t_game *game, t_position point)
@@ -45,7 +52,9 @@ void	move_player(t_game *game, int keycode)
 	t_position	next;
 	char		*tile;
 
-	next = get_next_point(game->player.point, keycode);
+	next = game->player.point;
+	if (!step_point(&next, keycode))
+		return ;
 	tile = &game->map.body[next.y][next.x];
 	if (*tile == WALL)
 		return ;

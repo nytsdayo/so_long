@@ -20,14 +20,15 @@ void	draw_image(t_game *game, t_position pos, void *image)
 
 static void	*get_tile_image(void **images, char tile)
 {
-	if (tile == WALL)
-		return (images[IMG_WALL]);
-	if (tile == PLAYER)
-		return (images[IMG_PLAYER]);
-	if (tile == GOAL)
-		return (images[IMG_GOAL]);
-	if (tile == COLLECTIBLE)
-		return (images[IMG_COLLECTIBLE]);
+	int	i;
+
+	i = 0;
+	while (i < IMG_COUNT)
+	{
+		if (TILES[i] == tile)
+			return (images[i]);
+		i++;
+	}
 	return (images[IMG_FLOOR]);
 }
 

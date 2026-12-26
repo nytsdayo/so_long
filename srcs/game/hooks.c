@@ -16,8 +16,7 @@ static int	handle_key(int keycode, t_game *game)
 {
 	if (keycode == KEY_ESC)
 		quit_game(game, "Exit game\n");
-	else if (keycode == KEY_W || keycode == KEY_A || keycode == KEY_S
-		|| keycode == KEY_D)
+	else
 		move_player(game, keycode);
 	return (0);
 }

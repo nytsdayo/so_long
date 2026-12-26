@@ -51,8 +51,7 @@ static int	has_invalid_tile(char **map)
 		while (map[pos.y][pos.x])
 		{
 			c = map[pos.y][pos.x];
-			if (is_open_border(map, pos) || (c != WALL && c != FLOOR
-					&& c != COLLECTIBLE && c != GOAL && c != PLAYER))
+			if (is_open_border(map, pos) || !ft_strchr(TILES, c))
 				return (1);
 			pos.x++;
 		}

@@ -5,23 +5,29 @@ NAME = so_long
 
 SRCSDIR = srcs/
 
-MAIN_SRCS = exit.c \
-	main.c
+MAIN_SRCS = main.c
 
-INIT_SRCS = init/create_map.c
+GAME_SRCS = game/check_args.c \
+	game/exit_game.c \
+	game/hooks.c \
+	game/init_game.c \
+	game/run_game.c
 
 MAP_SRCS = map/flood_fill.c \
+	map/free_map.c \
 	map/get_next_line.c \
+	map/load_map.c \
 	map/read_map.c \
 	map/tile.c \
 	map/validate_map.c
 
-PLAYER_SRCS = player/action_check.c \
-	player/hooks.c \
-	player/set_player.c
+GRAPHICS_SRCS = graphics/destroy_graphics.c \
+	graphics/draw_map.c \
+	graphics/init_graphics.c \
+	graphics/load_images.c
 
-IMAGE_SRCS = image/draw_image.c \
-	image/set_image.c
+PLAYER_SRCS = player/init_player.c \
+	player/move_player.c
 
 UTILS_SRCS = utils/ft_calloc.c \
 	utils/ft_cnt_col.c \
@@ -40,8 +46,8 @@ UTILS_SRCS = utils/ft_calloc.c \
 	utils/ft_strnstr.c \
 	utils/put_error.c
 
-SRCS = $(addprefix $(SRCSDIR), $(MAIN_SRCS) $(INIT_SRCS) $(MAP_SRCS) \
-	$(PLAYER_SRCS) $(IMAGE_SRCS) $(UTILS_SRCS))
+SRCS = $(addprefix $(SRCSDIR), $(MAIN_SRCS) $(GAME_SRCS) $(MAP_SRCS) \
+	$(GRAPHICS_SRCS) $(PLAYER_SRCS) $(UTILS_SRCS))
 OBJS = $(SRCS:.c=.o)
 DEPS = $(OBJS:.o=.d)
 

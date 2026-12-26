@@ -6,54 +6,21 @@
 /*   By: rnakatan <rnakatan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/07/21 07:16:46 by rnakatan          #+#    #+#             */
-/*   Updated: 2026/03/05 10:33:19 by rnakatan         ###   ########.fr       */
+/*   Updated: 2026/12/26 11:17:27 by rnakatan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "games.h"
 
-void	init_game(t_game *game)
-{
-	game->mlx = mlx_init();
-	game->win = NULL;
-	game->map.body = NULL;
-	game->map.assets.wall = NULL;
-	game->map.assets.floor = NULL;
-	game->map.assets.player = NULL;
-	game->map.assets.goal = NULL;
-	game->map.assets.collectible = NULL;
-}
-
-static int	has_ber_extension(char *path)
-{
-	size_t	len;
-
-	len = ft_strlen(path);
-	if (len <= 4)
-		return (0);
-	return (ft_strnstr(&path[len - 4], ".ber", 4) != NULL);
-}
-
 int	main(int argc, char **argv)
 {
 	t_game	game;
 
-	if (argc != 2)
-		return (put_error(ERR_USAGE), 1);
-	if (!has_ber_extension(argv[1]))
-		return (put_error(ERR_EXTENSION), 1);
 	init_game(&game);
-	if (game.mlx == NULL)
-		return (put_error(ERR_MLX_INIT), 1);
-	game.map.body = read_map(argv[1]);
-	if (!game.map.body)
-		return (put_error(ERR_READ_MAP), exit_game(&game), 1);
-	if (is_invalid_map(game.map.body))
+	if (check_args(argc, argv) || load_map(&game.map, argv[1])
+		|| init_graphics(&game))
 		return (exit_game(&game), 1);
-	set_player(&game);
-	if (create_map(&game))
-		return (exit_game(&game), 1);
-	set_hooks(&game);
-	mlx_loop(game.mlx);
+	init_player(&game);
+	run_game(&game);
 	return (0);
 }

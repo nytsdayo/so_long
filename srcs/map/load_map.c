@@ -1,19 +1,25 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   draw_image.c                                       :+:      :+:    :+:   */
+/*   load_map.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: rnakatan <rnakatan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/07/19 20:47:07 by rnakatan          #+#    #+#             */
-/*   Updated: 2024/08/19 06:27:12 by rnakatan         ###   ########.fr       */
+/*   Created: 2026/12/26 11:17:27 by rnakatan          #+#    #+#             */
+/*   Updated: 2026/12/26 11:17:27 by rnakatan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "games.h"
 
-void	draw_image(t_game *game, t_position index, void *asset)
+int	load_map(t_map *map, char *path)
 {
-	mlx_put_image_to_window(game->mlx, game->win, asset, index.x * TILE_SIZE,
-		index.y * TILE_SIZE);
+	map->body = read_map(path);
+	if (!map->body)
+		return (put_error(ERR_READ_MAP), 1);
+	if (is_invalid_map(map->body))
+		return (1);
+	map->width = ft_cnt_col(map->body);
+	map->height = ft_cnt_row(map->body);
+	return (0);
 }

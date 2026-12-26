@@ -48,8 +48,10 @@ int	main(int argc, char **argv)
 	game.map.body = read_map(argv[1]);
 	if (!game.map.body)
 		return (put_error(ERR_READ_MAP), exit_game(&game), 1);
-	if (set_player(&game) || set_goal(&game) || set_collectibles(&game)
-		|| is_invalid_map(&game, game.map.body) || create_map(&game))
+	if (is_invalid_map(game.map.body))
+		return (exit_game(&game), 1);
+	set_player(&game);
+	if (create_map(&game))
 		return (exit_game(&game), 1);
 	set_hooks(&game);
 	mlx_loop(game.mlx);

@@ -1,63 +1,82 @@
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
+DEPFLAGS = -MMD -MP
 NAME = so_long
 
 SRCSDIR = srcs/
 
-INIT_SRCS = $(wildcard $(SRCSDIR)init/*.c)
-INIT_OBJS = $(INIT_SRCS:$(SRCSDIR)%.c=$(SRCSDIR)%.o)
+MAIN_SRCS = exit.c \
+	main.c
 
-MAP_SRCS = $(wildcard $(SRCSDIR)map/*.c)
-MAP_OBJS = $(MAP_SRCS:$(SRCSDIR)%.c=$(SRCSDIR)%.o)
+INIT_SRCS = init/create_map.c
 
-PLAYER_SRCS = $(wildcard $(SRCSDIR)player/*.c)
-PLAYER_OBJS = $(PLAYER_SRCS:$(SRCSDIR)%.c=$(SRCSDIR)%.o)
+MAP_SRCS = map/flood_fill.c \
+	map/get_next_line.c \
+	map/read_map.c \
+	map/tile.c \
+	map/validate_map.c
 
-UTILS_SRCS = $(wildcard $(SRCSDIR)utils/*.c)
-UTILS_OBJS = $(UTILS_SRCS:$(SRCSDIR)%.c=$(SRCSDIR)%.o)
+PLAYER_SRCS = player/action_check.c \
+	player/hooks.c \
+	player/set_player.c
 
-IMAGE_SRCS = $(wildcard $(SRCSDIR)image/*.c)
-IMAGE_OBJS = $(IMAGE_SRCS:$(SRCSDIR)%.c=$(SRCSDIR)%.o)
+IMAGE_SRCS = image/draw_image.c \
+	image/set_image.c
 
-MAIN_SRC = $(wildcard $(SRCSDIR)*.c)
-MAIN_OBJ = $(MAIN_SRC:$(SRCSDIR)%.c=$(SRCSDIR)%.o)
+UTILS_SRCS = utils/ft_calloc.c \
+	utils/ft_cnt_col.c \
+	utils/ft_cnt_row.c \
+	utils/ft_count_char.c \
+	utils/ft_memcpy.c \
+	utils/ft_memset.c \
+	utils/ft_putchar_fd.c \
+	utils/ft_putnbr_fd.c \
+	utils/ft_putstr_fd.c \
+	utils/ft_realloc.c \
+	utils/ft_strchr.c \
+	utils/ft_strdup.c \
+	utils/ft_strjoin.c \
+	utils/ft_strlen.c \
+	utils/ft_strnstr.c \
+	utils/put_error.c
 
-SRCS = $(INIT_SRCS) $(MAP_SRCS) $(PLAYER_SRCS) $(UTILS_SRCS) $(IMAGE_SRCS) $(MAIN_SRC)
-OBJS = $(INIT_OBJS) $(MAP_OBJS) $(PLAYER_OBJS) $(UTILS_OBJS) $(IMAGE_OBJS) $(MAIN_OBJ)
+SRCS = $(addprefix $(SRCSDIR), $(MAIN_SRCS) $(INIT_SRCS) $(MAP_SRCS) \
+	$(PLAYER_SRCS) $(IMAGE_SRCS) $(UTILS_SRCS))
+OBJS = $(SRCS:.c=.o)
+DEPS = $(OBJS:.o=.d)
 
 MLXDIR = minilibX
 MLX = $(MLXDIR)/libmlx.a
 MLX_REPO = https://github.com/42Paris/minilibx-linux.git
 
 INCLUDES = -I./includes -I$(MLXDIR)
+LIBS = -L$(MLXDIR) -lmlx -lXext -lX11 -lm
 
-FRAMEWORKS = -L$(MLXDIR) -lmlx -lXext -lX11 -lm
-
-all: $(MLX) $(NAME)
+all: $(NAME)
 
 $(NAME): $(OBJS) $(MLX)
-	$(CC) $(CFLAGS) $(INCLUDES) $(OBJS) $(MLX) $(FRAMEWORKS) -o $(NAME)
+	$(CC) $(CFLAGS) $(OBJS) $(LIBS) -o $(NAME)
 
-$(SRCSDIR)%.o: $(SRCSDIR)%.c
-	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
+$(SRCSDIR)%.o: $(SRCSDIR)%.c | $(MLX)
+	$(CC) $(CFLAGS) $(DEPFLAGS) $(INCLUDES) -c $< -o $@
 
 $(MLXDIR):
 	git clone $(MLX_REPO) $(MLXDIR)
 
-$(MLX): $(MLXDIR)
+$(MLX): | $(MLXDIR)
 	$(MAKE) -C $(MLXDIR)
 
-force:
-	@true
-
 clean:
-	rm -f $(OBJS)
+	rm -f $(OBJS) $(DEPS)
 	@if [ -d $(MLXDIR) ]; then $(MAKE) -C $(MLXDIR) clean; fi
 
 fclean: clean
 	rm -f $(NAME)
 	rm -rf $(MLXDIR)
 
-re: fclean all
+re: fclean
+	$(MAKE) all
 
-.PHONY: all clean fclean re force
+-include $(DEPS)
+
+.PHONY: all clean fclean re

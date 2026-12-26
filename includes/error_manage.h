@@ -21,7 +21,6 @@
 # define ERR_READ_MAP "Error\nFailed to read map\n"
 # define ERR_INVALID_MAP "Error\nInvalid map\n"
 # define ERR_CREATE_WINDOW "Error\nFailed to create window\n"
-# define ERR_SET_IMAGE "Error\nFailed to set image\n"
 # define ERR_SET_WALL "Error\nFailed to set wall image\n"
 # define ERR_SET_FLOOR "Error\nFailed to set floor image\n"
 # define ERR_SET_PLAYER "Error\nFailed to set player image\n"

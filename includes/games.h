@@ -17,7 +17,6 @@
 # include "struct.h"
 # include "utils.h"
 # include <fcntl.h>
-# include <stdio.h>
 # define TILE_SIZE 128
 # define WALL '1'
 # define FLOOR '0'
@@ -30,7 +29,6 @@
 # define KEY_A 97
 # define KEY_S 115
 # define KEY_D 100
-# define ESC
 # ifndef BUFFER_SIZE
 #  define BUFFER_SIZE 42
 # endif

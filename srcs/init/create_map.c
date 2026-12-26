@@ -63,15 +63,15 @@ void	draw_map(t_game *game, t_assets assets)
 		while (pos.x < game->map.width)
 		{
 			c = game->map.body[pos.y][pos.x];
-			if (c == '1')
+			if (c == WALL)
 				draw_image(game, pos, assets.wall);
-			else if (c == '0')
+			else if (c == FLOOR)
 				draw_image(game, pos, assets.floor);
-			else if (c == 'P')
+			else if (c == PLAYER)
 				draw_image(game, pos, assets.player);
-			else if (c == 'E')
+			else if (c == GOAL)
 				draw_image(game, pos, assets.goal);
-			else if (c == 'C')
+			else if (c == COLLECTIBLE)
 				draw_image(game, pos, assets.collectible);
 			pos.x++;
 		}

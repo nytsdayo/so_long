@@ -12,7 +12,19 @@
 
 #include "games.h"
 
-void	free_map(char **map);
+static void	destroy_images(void *mlx, t_assets assets)
+{
+	if (assets.wall)
+		mlx_destroy_image(mlx, assets.wall);
+	if (assets.floor)
+		mlx_destroy_image(mlx, assets.floor);
+	if (assets.player)
+		mlx_destroy_image(mlx, assets.player);
+	if (assets.goal)
+		mlx_destroy_image(mlx, assets.goal);
+	if (assets.collectible)
+		mlx_destroy_image(mlx, assets.collectible);
+}
 
 void	exit_game(t_game *game)
 {
@@ -20,19 +32,7 @@ void	exit_game(t_game *game)
 		free_map(game->map.body);
 	if (game->mlx)
 	{
-		if (game->map.assets.wall)
-		{
-			if (game->map.assets.wall)
-				mlx_destroy_image(game->mlx, game->map.assets.wall);
-			if (game->map.assets.floor)
-				mlx_destroy_image(game->mlx, game->map.assets.floor);
-			if (game->map.assets.player)
-				mlx_destroy_image(game->mlx, game->map.assets.player);
-			if (game->map.assets.goal)
-				mlx_destroy_image(game->mlx, game->map.assets.goal);
-			if (game->map.assets.collectible)
-				mlx_destroy_image(game->mlx, game->map.assets.collectible);
-		}
+		destroy_images(game->mlx, game->map.assets);
 		if (game->win)
 			mlx_destroy_window(game->mlx, game->win);
 		mlx_destroy_display(game->mlx);

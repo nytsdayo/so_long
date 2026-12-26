@@ -40,7 +40,7 @@ void	move_player(t_game *game, int keycode, t_position *pos)
 	what_is_press_key(keycode, &move);
 	if (move_check(game, pos->x + move.x, pos->y + move.y))
 	{
-		if (game->map.body[pos->y][pos->x] != 'E')
+		if (game->map.body[pos->y][pos->x] != GOAL)
 			draw_image(game, *pos, game->map.assets.floor);
 		else
 			draw_image(game, *pos, game->map.assets.goal);
@@ -59,7 +59,7 @@ void	move_player(t_game *game, int keycode, t_position *pos)
 
 void	press_esc(t_game *game)
 {
-	printf("Exit game\n");
+	ft_putstr_fd("Exit game\n", 1);
 	exit_game(game);
 	exit(0);
 }

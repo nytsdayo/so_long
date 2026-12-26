@@ -27,8 +27,8 @@ static int	create_window(t_game *game)
 
 int	open_window(t_game *game)
 {
-	game->map.assets = (t_assets){0};
-	if (create_window(game) || load_images(game->mlx, &game->map.assets))
+	ft_memset(game->images, 0, sizeof(game->images));
+	if (create_window(game) || load_images(game->mlx, game->images))
 		return (exit_game(game), 1);
 	return (0);
 }

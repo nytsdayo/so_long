@@ -28,9 +28,9 @@ static t_position	get_next_point(t_position point, int keycode)
 static void	redraw_left_tile(t_game *game, t_position point)
 {
 	if (game->map.body[point.y][point.x] == GOAL)
-		draw_image(game, point, game->map.assets.goal);
+		draw_image(game, point, game->images[IMG_GOAL]);
 	else
-		draw_image(game, point, game->map.assets.floor);
+		draw_image(game, point, game->images[IMG_FLOOR]);
 }
 
 static void	print_moves(int cnt_moves)
@@ -50,7 +50,7 @@ void	move_player(t_game *game, int keycode)
 	if (*tile == WALL)
 		return ;
 	redraw_left_tile(game, game->player.point);
-	draw_image(game, next, game->map.assets.player);
+	draw_image(game, next, game->images[IMG_PLAYER]);
 	game->player.point = next;
 	if (*tile == COLLECTIBLE)
 	{

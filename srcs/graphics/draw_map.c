@@ -18,17 +18,17 @@ void	draw_image(t_game *game, t_position pos, void *image)
 		pos.y * TILE_SIZE);
 }
 
-static void	*get_tile_image(t_assets *assets, char tile)
+static void	*get_tile_image(void **images, char tile)
 {
 	if (tile == WALL)
-		return (assets->wall);
+		return (images[IMG_WALL]);
 	if (tile == PLAYER)
-		return (assets->player);
+		return (images[IMG_PLAYER]);
 	if (tile == GOAL)
-		return (assets->goal);
+		return (images[IMG_GOAL]);
 	if (tile == COLLECTIBLE)
-		return (assets->collectible);
-	return (assets->floor);
+		return (images[IMG_COLLECTIBLE]);
+	return (images[IMG_FLOOR]);
 }
 
 void	draw_map(t_game *game)
@@ -41,7 +41,7 @@ void	draw_map(t_game *game)
 		pos.x = 0;
 		while (pos.x < game->map.width)
 		{
-			draw_image(game, pos, get_tile_image(&game->map.assets,
+			draw_image(game, pos, get_tile_image(game->images,
 					game->map.body[pos.y][pos.x]));
 			pos.x++;
 		}

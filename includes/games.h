@@ -59,7 +59,7 @@ void		free_map(char **map);
 
 // graphics/
 int			open_window(t_game *game);
-int			load_images(void *mlx, t_assets *assets);
+int			load_images(void *mlx, void **images);
 void		draw_map(t_game *game);
 void		draw_image(t_game *game, t_position pos, void *image);
 void		destroy_graphics(t_game *game);

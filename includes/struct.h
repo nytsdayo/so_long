@@ -19,21 +19,21 @@ typedef struct s_position
 	int			y;
 }				t_position;
 
-typedef struct s_assets
+typedef enum e_image
 {
-	void		*wall;
-	void		*floor;
-	void		*player;
-	void		*goal;
-	void		*collectible;
-}				t_assets;
+	IMG_WALL,
+	IMG_FLOOR,
+	IMG_PLAYER,
+	IMG_GOAL,
+	IMG_COLLECTIBLE,
+	IMG_COUNT
+}				t_image;
 
 typedef struct s_map
 {
 	char		**body;
 	int			width;
 	int			height;
-	t_assets	assets;
 }				t_map;
 
 typedef struct s_player
@@ -47,6 +47,7 @@ typedef struct s_game
 {
 	void		*mlx;
 	void		*win;
+	void		*images[IMG_COUNT];
 	t_map		map;
 	t_player	player;
 }				t_game;

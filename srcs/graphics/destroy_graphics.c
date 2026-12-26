@@ -12,25 +12,24 @@
 
 #include "games.h"
 
-static void	destroy_images(void *mlx, t_assets *assets)
+static void	destroy_images(void *mlx, void **images)
 {
-	if (assets->wall)
-		mlx_destroy_image(mlx, assets->wall);
-	if (assets->floor)
-		mlx_destroy_image(mlx, assets->floor);
-	if (assets->player)
-		mlx_destroy_image(mlx, assets->player);
-	if (assets->goal)
-		mlx_destroy_image(mlx, assets->goal);
-	if (assets->collectible)
-		mlx_destroy_image(mlx, assets->collectible);
+	int	i;
+
+	i = 0;
+	while (i < IMG_COUNT)
+	{
+		if (images[i])
+			mlx_destroy_image(mlx, images[i]);
+		i++;
+	}
 }
 
 void	destroy_graphics(t_game *game)
 {
 	if (!game->mlx)
 		return ;
-	destroy_images(game->mlx, &game->map.assets);
+	destroy_images(game->mlx, game->images);
 	if (game->win)
 		mlx_destroy_window(game->mlx, game->win);
 	mlx_destroy_display(game->mlx);

@@ -12,30 +12,23 @@
 
 #include "games.h"
 
-static void	*load_image(void *mlx, char *path)
+int	load_images(void *mlx, void **images)
 {
-	int	width;
-	int	height;
+	static char	*paths[IMG_COUNT] = {WALL_PATH, FLOOR_PATH, PLAYER_PATH,
+		GOAL_PATH, COLLECTIBLE_PATH};
+	static char	*errors[IMG_COUNT] = {ERR_SET_WALL, ERR_SET_FLOOR,
+		ERR_SET_PLAYER, ERR_SET_GOAL, ERR_SET_COLLECT};
+	int			width;
+	int			height;
+	int			i;
 
-	return (mlx_xpm_file_to_image(mlx, path, &width, &height));
-}
-
-int	load_images(void *mlx, t_assets *assets)
-{
-	assets->wall = load_image(mlx, WALL_PATH);
-	if (!assets->wall)
-		return (put_error(ERR_SET_WALL), 1);
-	assets->floor = load_image(mlx, FLOOR_PATH);
-	if (!assets->floor)
-		return (put_error(ERR_SET_FLOOR), 1);
-	assets->player = load_image(mlx, PLAYER_PATH);
-	if (!assets->player)
-		return (put_error(ERR_SET_PLAYER), 1);
-	assets->goal = load_image(mlx, GOAL_PATH);
-	if (!assets->goal)
-		return (put_error(ERR_SET_GOAL), 1);
-	assets->collectible = load_image(mlx, COLLECTIBLE_PATH);
-	if (!assets->collectible)
-		return (put_error(ERR_SET_COLLECT), 1);
+	i = 0;
+	while (i < IMG_COUNT)
+	{
+		images[i] = mlx_xpm_file_to_image(mlx, paths[i], &width, &height);
+		if (!images[i])
+			return (put_error(errors[i]), 1);
+		i++;
+	}
 	return (0);
 }

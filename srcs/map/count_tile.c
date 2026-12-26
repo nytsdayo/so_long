@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "map_internal.h"
+#include "games.h"
 
 int	count_tile(char **map, char tile)
 {

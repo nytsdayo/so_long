@@ -25,10 +25,9 @@ static int	create_window(t_game *game)
 	return (0);
 }
 
-int	open_window(t_game *game)
+void	open_window(t_game *game)
 {
 	ft_memset(game->images, 0, sizeof(game->images));
 	if (create_window(game) || load_images(game->mlx, game->images))
-		return (exit_game(game), 1);
-	return (0);
+		exit_game(game, EXIT_FAILURE);
 }

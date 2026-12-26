@@ -1,7 +1,7 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   map_internal.h                                     :+:      :+:    :+:   */
+/*   parse_internal.h                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: rnakatan <rnakatan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
@@ -10,14 +10,16 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef MAP_INTERNAL_H
-# define MAP_INTERNAL_H
+#ifndef PARSE_INTERNAL_H
+# define PARSE_INTERNAL_H
 # include "games.h"
 # include <fcntl.h>
 # ifndef BUFFER_SIZE
 #  define BUFFER_SIZE 42
 # endif
 # define VISITED ','
+# define ERR_USAGE "Error\nUsage: ./so_long <mappath>\n"
+# define ERR_EXTENSION "Error\nInvalid file extension\n"
 # define ERR_READ_MAP "Error\nFailed to read map\n"
 # define ERR_INVALID_MAP "Error\nInvalid map\n"
 # define ERR_MULTI_PLAYER "Error\nMultiple players\n"

@@ -22,22 +22,24 @@
 // same order as t_image
 # define TILES "10PEC"
 
+// parse/
+int			parse_args(int argc, char **argv);
+char		**parse_map(char *path);
+
 // game/
-int			check_args(int argc, char **argv);
 void		setup_game(t_game *game);
 void		set_hooks(t_game *game);
 void		run_game(t_game *game);
-void		exit_game(t_game *game);
-void		quit_game(t_game *game, char *message);
+void		exit_game(t_game *game, int status);
 
 // map/
-int			parse_map(t_map *map, char *path);
+t_map		get_map(char **body);
 int			count_tile(char **map, char tile);
 t_position	find_tile(char **map, char tile);
 void		free_map(char **map);
 
 // graphics/
-int			open_window(t_game *game);
+void		open_window(t_game *game);
 void		draw_map(t_game *game);
 void		draw_image(t_game *game, t_position pos, void *image);
 void		destroy_graphics(t_game *game);

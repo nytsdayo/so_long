@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "map_internal.h"
+#include "parse_internal.h"
 
 static void	*return_null_and_free(char *char_a, char *char_b)
 {

@@ -16,7 +16,5 @@
 # include "mlx.h"
 # define KEY_ESC 65307
 # define EVENT_CLOSE 17
-# define ERR_USAGE "Error\nUsage: ./so_long <mappath>\n"
-# define ERR_EXTENSION "Error\nInvalid file extension\n"
 
 #endif

@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "map_internal.h"
+#include "parse_internal.h"
 
 static char	**copy_map(char **map)
 {

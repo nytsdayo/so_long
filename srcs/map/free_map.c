@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "map_internal.h"
+#include "games.h"
 
 void	free_map(char **map)
 {

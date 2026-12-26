@@ -69,5 +69,8 @@ void	move_player(t_game *game, int keycode)
 	game->player.cnt_moves++;
 	print_moves(game->player.cnt_moves);
 	if (*tile == GOAL && game->player.cnt_collectibles == 0)
-		quit_game(game, "CLEAR!!!\n");
+	{
+		ft_putstr_fd("CLEAR!!!\n", 1);
+		exit_game(game, EXIT_SUCCESS);
+	}
 }

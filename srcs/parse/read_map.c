@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "map_internal.h"
+#include "parse_internal.h"
 
 static char	**grow_map(char **map, int size)
 {

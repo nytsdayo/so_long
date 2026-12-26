@@ -7,9 +7,14 @@ SRCSDIR = srcs/
 
 MAIN_SRCS = main.c
 
-GAME_SRCS = game/check_args.c \
-	game/exit_game.c \
-	game/quit_game.c \
+PARSE_SRCS = parse/get_next_line.c \
+	parse/has_unreachable_tile.c \
+	parse/is_invalid_map.c \
+	parse/parse_args.c \
+	parse/parse_map.c \
+	parse/read_map.c
+
+GAME_SRCS = game/exit_game.c \
 	game/run_game.c \
 	game/set_hooks.c \
 	game/setup_game.c
@@ -17,11 +22,7 @@ GAME_SRCS = game/check_args.c \
 MAP_SRCS = map/count_tile.c \
 	map/find_tile.c \
 	map/free_map.c \
-	map/get_next_line.c \
-	map/has_unreachable_tile.c \
-	map/is_invalid_map.c \
-	map/parse_map.c \
-	map/read_map.c
+	map/get_map.c
 
 GRAPHICS_SRCS = graphics/destroy_graphics.c \
 	graphics/draw_image.c \
@@ -48,8 +49,8 @@ UTILS_SRCS = utils/ft_calloc.c \
 	utils/ft_strnstr.c \
 	utils/put_error.c
 
-SRCS = $(addprefix $(SRCSDIR), $(MAIN_SRCS) $(GAME_SRCS) $(MAP_SRCS) \
-	$(GRAPHICS_SRCS) $(PLAYER_SRCS) $(UTILS_SRCS))
+SRCS = $(addprefix $(SRCSDIR), $(MAIN_SRCS) $(PARSE_SRCS) $(GAME_SRCS) \
+	$(MAP_SRCS) $(GRAPHICS_SRCS) $(PLAYER_SRCS) $(UTILS_SRCS))
 OBJS = $(SRCS:.c=.o)
 DEPS = $(OBJS:.o=.d)
 

@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "map_internal.h"
+#include "games.h"
 
 t_position	find_tile(char **map, char tile)
 {

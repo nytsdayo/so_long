@@ -15,15 +15,18 @@
 static int	handle_key(int keycode, t_game *game)
 {
 	if (keycode == KEY_ESC)
-		quit_game(game, "Exit game\n");
-	else
-		move_player(game, keycode);
+	{
+		ft_putstr_fd("Exit game\n", 1);
+		exit_game(game, EXIT_SUCCESS);
+	}
+	move_player(game, keycode);
 	return (0);
 }
 
 static int	handle_close(t_game *game)
 {
-	quit_game(game, "GAME OVER!!!\n");
+	ft_putstr_fd("GAME OVER!!!\n", 1);
+	exit_game(game, EXIT_SUCCESS);
 	return (0);
 }
 

@@ -1,25 +1,32 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   parse_map.c                                        :+:      :+:    :+:   */
+/*   parse_args.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: rnakatan <rnakatan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/26 11:17:27 by rnakatan          #+#    #+#             */
-/*   Updated: 2026/12/26 11:20:38 by rnakatan         ###   ########.fr       */
+/*   Updated: 2026/12/26 11:41:17 by rnakatan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "map_internal.h"
+#include "parse_internal.h"
 
-int	parse_map(t_map *map, char *path)
+static int	has_ber_extension(char *path)
 {
-	map->body = read_map(path);
-	if (!map->body)
-		return (put_error(ERR_READ_MAP), 1);
-	if (is_invalid_map(map->body))
-		return (free_map(map->body), 1);
-	map->width = ft_cnt_col(map->body);
-	map->height = ft_cnt_row(map->body);
+	size_t	len;
+
+	len = ft_strlen(path);
+	if (len <= 4)
+		return (0);
+	return (ft_strnstr(&path[len - 4], ".ber", 4) != NULL);
+}
+
+int	parse_args(int argc, char **argv)
+{
+	if (argc != 2)
+		return (put_error(ERR_USAGE), 1);
+	if (!has_ber_extension(argv[1]))
+		return (put_error(ERR_EXTENSION), 1);
 	return (0);
 }

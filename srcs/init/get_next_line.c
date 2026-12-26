@@ -28,14 +28,12 @@ char	*get_next_line(int fd)
 		save = ft_strdup("");
 	temp = ft_readline(fd);
 	line = ft_strjoin(save, temp);
-	if (!line)
-		return (return_null_and_free(temp, NULL));
 	free(temp);
 	free(save);
 	save = NULL;
-	if (ft_strchr(line, '\n'))
+	if (line && ft_strchr(line, '\n'))
 		line = ft_get_newline(line, &save);
-	if (line[0] == '\0')
+	if (!line || line[0] == '\0')
 		return (return_null_and_free(line, NULL));
 	return (line);
 }
@@ -64,9 +62,7 @@ char	*ft_readline(int fd)
 
 	rd_bytes = 1;
 	line = ft_strdup("");
-	if (!line)
-		return (NULL);
-	while (rd_bytes > 0 && !ft_strchr(line, '\n'))
+	while (line && rd_bytes > 0 && !ft_strchr(line, '\n'))
 	{
 		buf = malloc((BUFFER_SIZE + 1) * sizeof(char));
 		if (!buf)
@@ -75,30 +71,24 @@ char	*ft_readline(int fd)
 		if (rd_bytes < 0)
 			return (return_null_and_free(buf, line));
 		buf[rd_bytes] = '\0';
-		temp = ft_strdup(line);
+		temp = ft_strjoin(line, buf);
 		free(line);
-		line = ft_strjoin(temp, buf);
-		free(temp);
 		free(buf);
+		line = temp;
 	}
 	return (line);
 }
 
 char	*ft_get_newline(char *line, char **save)
 {
-	int		j;
-	char	*temp;
+	int	j;
 
 	j = 0;
 	while (line[j] && line[j] != '\n')
 		j++;
 	*save = ft_strdup(&line[j + 1]);
 	if (!*save)
-		return (NULL);
+		return (return_null_and_free(line, NULL));
 	line[j + 1] = '\0';
-	temp = ft_strdup(line);
-	free(line);
-	line = ft_strdup(temp);
-	free(temp);
 	return (line);
 }

@@ -1,6 +1,6 @@
 /* XPM */
 static char *tree[] = {
-"128 128 5 1","a c #FFFFFF"
+"128 128 5 1","  c #FFFFFF"
 ". c #FFFFFF"
 "x c #013220"
 "o c #228B22"

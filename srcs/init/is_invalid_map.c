@@ -22,6 +22,8 @@ int	is_invalid_map(t_game *game, char **map)
 	t_position	map_pos;
 	char		c;
 
+	if (ft_cnt_col(map) == 0)
+		return (put_error(ERR_INVALID_MAP), 1);
 	map_pos = (t_position){0, 0};
 	while (map[map_pos.y])
 	{
@@ -31,13 +33,13 @@ int	is_invalid_map(t_game *game, char **map)
 			c = map[map_pos.y][map_pos.x];
 			if (is_not_outwall(map_pos, map) || (c != WALL && c != FLOOR
 					&& c != COLLECTIBLE && c != GOAL && c != PLAYER))
-				return (1);
+				return (put_error(ERR_INVALID_MAP), 1);
 			map_pos.x++;
 		}
 		map_pos.y++;
 	}
 	if (separate_check(map, game->player))
-		return (1);
+		return (put_error(ERR_INVALID_MAP), 1);
 	return (0);
 }
 
@@ -56,10 +58,9 @@ int	separate_check(char **map, t_player player)
 	char		**check_map;
 	t_position	map_pos;
 
-	check_map = ft_calloc(ft_cnt_row(map), sizeof(char *) * ft_cnt_row(map));
+	check_map = copy_map(map);
 	if (!check_map)
 		return (1);
-	check_map = copy_map(map);
 	flood_fill(check_map, player.point);
 	map_pos = (t_position){0, 0};
 	while (check_map[map_pos.y])
@@ -84,7 +85,7 @@ char	**copy_map(char **map)
 	int		i;
 
 	i = 0;
-	copy = ft_calloc(ft_cnt_row(map), sizeof(char *) * ft_cnt_row(map));
+	copy = ft_calloc(ft_cnt_row(map) + 1, sizeof(char *));
 	if (!copy)
 		return (NULL);
 	while (map[i])

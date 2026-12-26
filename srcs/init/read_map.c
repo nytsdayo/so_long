@@ -12,6 +12,20 @@
 
 #include "games.h"
 
+static char	**grow_map(char **map, int size)
+{
+	char	**new_map;
+
+	new_map = ft_realloc(map, sizeof(char *) * size,
+			sizeof(char *) * (size + 1));
+	if (new_map)
+		return (new_map);
+	free(map[size - 1]);
+	map[size - 1] = NULL;
+	free_map(map);
+	return (NULL);
+}
+
 char	**read_map(char *filename)
 {
 	int		fd;
@@ -23,7 +37,7 @@ char	**read_map(char *filename)
 		return (NULL);
 	map = malloc(sizeof(char *) * 1);
 	if (!map)
-		return (NULL);
+		return (close(fd), NULL);
 	i = 0;
 	map[i] = get_next_line(fd);
 	while (map[i] != NULL)
@@ -31,9 +45,9 @@ char	**read_map(char *filename)
 		if (ft_strchr(map[i], '\n') != NULL)
 			map[i][ft_strlen(map[i]) - 1] = '\0';
 		i++;
-		map = ft_realloc(map, sizeof(char *) * i, sizeof(char *) * (i + 1));
+		map = grow_map(map, i);
 		if (map == NULL)
-			return (NULL);
+			return (close(fd), NULL);
 		map[i] = get_next_line(fd);
 	}
 	close(fd);

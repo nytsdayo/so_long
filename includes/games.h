@@ -55,6 +55,7 @@ int		is_invalid_map(t_game *game, char **map);
 // set_player.c
 int		set_player(t_game *game);
 int		set_goal(t_game *game);
+int		set_collectibles(t_game *game);
 // player/hooks.c
 void	set_hooks(t_game *game);
 // action_check.c

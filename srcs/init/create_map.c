@@ -17,15 +17,6 @@ void	draw_map(t_game *game, t_assets assets);
 
 int	create_map(t_game *game)
 {
-	int	i;
-
-	i = 0;
-	while ((size_t)i < ft_cnt_row(game->map.body))
-	{
-		if (ft_strlen(game->map.body[i]) != ft_cnt_col(game->map.body))
-			return (put_error(ERR_INVALID_MAP), 1);
-		i++;
-	}
 	game->map.width = ft_cnt_col(game->map.body);
 	game->map.height = ft_cnt_row(game->map.body);
 	game->win = mlx_new_window(game->mlx, game->map.width * TILE_SIZE,
@@ -35,13 +26,6 @@ int	create_map(t_game *game)
 	if (set_images(game))
 		return (1);
 	draw_map(game, game->map.assets);
-	i = 0;
-	while (i < game->map.height)
-	{
-		game->player.cnt_collectibles += ft_count_char(game->map.body[i],
-				COLLECTIBLE);
-		i++;
-	}
 	return (0);
 }
 

@@ -70,3 +70,20 @@ int	set_goal(t_game *game)
 		return (put_error(ERR_NO_GOAL), 1);
 	return (0);
 }
+
+int	set_collectibles(t_game *game)
+{
+	int	i;
+
+	i = 0;
+	game->player.cnt_collectibles = 0;
+	while (game->map.body[i])
+	{
+		game->player.cnt_collectibles += ft_count_char(game->map.body[i],
+				COLLECTIBLE);
+		i++;
+	}
+	if (game->player.cnt_collectibles == 0)
+		return (put_error(ERR_NO_COLLECT), 1);
+	return (0);
+}

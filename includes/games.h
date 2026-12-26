@@ -40,15 +40,15 @@
 # define COLLECTIBLE_PATH "./assets/collect/collect.xpm"
 
 // game/
-void		init_game(t_game *game);
 int			check_args(int argc, char **argv);
-void		run_game(t_game *game);
+void		setup_game(t_game *game);
 void		set_hooks(t_game *game);
+void		run_game(t_game *game);
 void		exit_game(t_game *game);
 void		quit_game(t_game *game, char *message);
 
 // map/
-int			load_map(t_map *map, char *path);
+int			parse_map(t_map *map, char *path);
 char		**read_map(char *filename);
 char		*get_next_line(int fd);
 int			is_invalid_map(char **map);
@@ -58,14 +58,13 @@ t_position	find_tile(char **map, char tile);
 void		free_map(char **map);
 
 // graphics/
-int			init_graphics(t_game *game);
+int			open_window(t_game *game);
 int			load_images(void *mlx, t_assets *assets);
 void		draw_map(t_game *game);
 void		draw_image(t_game *game, t_position pos, void *image);
 void		destroy_graphics(t_game *game);
 
 // player/
-void		init_player(t_game *game);
 void		move_player(t_game *game, int keycode);
 
 #endif

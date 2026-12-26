@@ -1,19 +1,20 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   init_graphics.c                                    :+:      :+:    :+:   */
+/*   open_window.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: rnakatan <rnakatan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/07/09 18:59:00 by rnakatan          #+#    #+#             */
-/*   Updated: 2026/12/26 11:17:27 by rnakatan         ###   ########.fr       */
+/*   Updated: 2026/12/26 11:20:38 by rnakatan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "games.h"
 
-int	init_graphics(t_game *game)
+static int	create_window(t_game *game)
 {
+	game->win = NULL;
 	game->mlx = mlx_init();
 	if (!game->mlx)
 		return (put_error(ERR_MLX_INIT), 1);
@@ -21,5 +22,13 @@ int	init_graphics(t_game *game)
 			game->map.height * TILE_SIZE, "so_long");
 	if (!game->win)
 		return (put_error(ERR_CREATE_WINDOW), 1);
-	return (load_images(game->mlx, &game->map.assets));
+	return (0);
+}
+
+int	open_window(t_game *game)
+{
+	game->map.assets = (t_assets){0};
+	if (create_window(game) || load_images(game->mlx, &game->map.assets))
+		return (exit_game(game), 1);
+	return (0);
 }

@@ -6,7 +6,7 @@
 /*   By: rnakatan <rnakatan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/26 11:17:27 by rnakatan          #+#    #+#             */
-/*   Updated: 2026/12/26 11:17:27 by rnakatan         ###   ########.fr       */
+/*   Updated: 2026/12/26 11:20:38 by rnakatan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,5 @@
 
 void	run_game(t_game *game)
 {
-	draw_map(game);
-	set_hooks(game);
 	mlx_loop(game->mlx);
 }

@@ -10,24 +10,23 @@ MAIN_SRCS = main.c
 GAME_SRCS = game/check_args.c \
 	game/exit_game.c \
 	game/hooks.c \
-	game/init_game.c \
-	game/run_game.c
+	game/run_game.c \
+	game/setup_game.c
 
 MAP_SRCS = map/flood_fill.c \
 	map/free_map.c \
 	map/get_next_line.c \
-	map/load_map.c \
+	map/parse_map.c \
 	map/read_map.c \
 	map/tile.c \
 	map/validate_map.c
 
 GRAPHICS_SRCS = graphics/destroy_graphics.c \
 	graphics/draw_map.c \
-	graphics/init_graphics.c \
-	graphics/load_images.c
+	graphics/load_images.c \
+	graphics/open_window.c
 
-PLAYER_SRCS = player/init_player.c \
-	player/move_player.c
+PLAYER_SRCS = player/move_player.c
 
 UTILS_SRCS = utils/ft_calloc.c \
 	utils/ft_cnt_col.c \

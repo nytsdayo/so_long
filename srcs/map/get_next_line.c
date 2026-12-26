@@ -6,39 +6,13 @@
 /*   By: rnakatan <rnakatan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/08 07:47:55 by rnakatan          #+#    #+#             */
-/*   Updated: 2024/07/20 22:46:55 by rnakatan         ###   ########.fr       */
+/*   Updated: 2026/12/26 11:29:55 by rnakatan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "games.h"
 
-void	*return_null_and_free(char *char_a, char *char_b);
-char	*ft_readline(int fd);
-char	*ft_get_newline(char *line, char **save);
-
-char	*get_next_line(int fd)
-{
-	char		*line;
-	static char	*save = NULL;
-	char		*temp;
-
-	if (fd < 0 || BUFFER_SIZE <= 0)
-		return (NULL);
-	if (!save)
-		save = ft_strdup("");
-	temp = ft_readline(fd);
-	line = ft_strjoin(save, temp);
-	free(temp);
-	free(save);
-	save = NULL;
-	if (line && ft_strchr(line, '\n'))
-		line = ft_get_newline(line, &save);
-	if (!line || line[0] == '\0')
-		return (return_null_and_free(line, NULL));
-	return (line);
-}
-
-void	*return_null_and_free(char *char_a, char *char_b)
+static void	*return_null_and_free(char *char_a, char *char_b)
 {
 	if (char_a)
 	{
@@ -53,7 +27,7 @@ void	*return_null_and_free(char *char_a, char *char_b)
 	return (NULL);
 }
 
-char	*ft_readline(int fd)
+static char	*ft_readline(int fd)
 {
 	char	*line;
 	char	*buf;
@@ -79,7 +53,7 @@ char	*ft_readline(int fd)
 	return (line);
 }
 
-char	*ft_get_newline(char *line, char **save)
+static char	*ft_get_newline(char *line, char **save)
 {
 	int	j;
 
@@ -90,5 +64,27 @@ char	*ft_get_newline(char *line, char **save)
 	if (!*save)
 		return (return_null_and_free(line, NULL));
 	line[j + 1] = '\0';
+	return (line);
+}
+
+char	*get_next_line(int fd)
+{
+	char		*line;
+	static char	*save = NULL;
+	char		*temp;
+
+	if (fd < 0 || BUFFER_SIZE <= 0)
+		return (NULL);
+	if (!save)
+		save = ft_strdup("");
+	temp = ft_readline(fd);
+	line = ft_strjoin(save, temp);
+	free(temp);
+	free(save);
+	save = NULL;
+	if (line && ft_strchr(line, '\n'))
+		line = ft_get_newline(line, &save);
+	if (!line || line[0] == '\0')
+		return (return_null_and_free(line, NULL));
 	return (line);
 }

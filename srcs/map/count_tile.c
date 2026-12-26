@@ -1,34 +1,28 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   hooks.c                                            :+:      :+:    :+:   */
+/*   count_tile.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: rnakatan <rnakatan@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2024/07/07 00:15:42 by rnakatan          #+#    #+#             */
-/*   Updated: 2026/12/26 11:17:27 by rnakatan         ###   ########.fr       */
+/*   Created: 2026/12/26 11:29:55 by rnakatan          #+#    #+#             */
+/*   Updated: 2026/12/26 11:29:55 by rnakatan         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "games.h"
 
-static int	handle_key(int keycode, t_game *game)
+int	count_tile(char **map, char tile)
 {
-	if (keycode == KEY_ESC)
-		quit_game(game, "Exit game\n");
-	else
-		move_player(game, keycode);
-	return (0);
-}
+	int	cnt;
+	int	y;
 
-static int	handle_close(t_game *game)
-{
-	quit_game(game, "GAME OVER!!!\n");
-	return (0);
-}
-
-void	set_hooks(t_game *game)
-{
-	mlx_key_hook(game->win, handle_key, game);
-	mlx_hook(game->win, EVENT_CLOSE, 0, handle_close, game);
+	cnt = 0;
+	y = 0;
+	while (map[y])
+	{
+		cnt += ft_count_char(map[y], tile);
+		y++;
+	}
+	return (cnt);
 }

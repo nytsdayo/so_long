@@ -1,0 +1,21 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   set_image.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: rnakatan <rnakatan@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2024/07/19 20:47:07 by rnakatan          #+#    #+#             */
+/*   Updated: 2024/08/19 06:27:12 by rnakatan         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "games.h"
+
+void	*set_image(t_game *game, char *path, t_position *ptrs)
+{
+	void	*asset;
+
+	asset = mlx_xpm_file_to_image(game->mlx, path, &ptrs->x, &ptrs->y);
+	return (asset);
+}

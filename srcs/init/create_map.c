@@ -12,10 +12,10 @@
 
 #include "games.h"
 
-t_assets	set_images(t_game *game);
-void		draw_map(t_game *game, t_assets assets);
+int		set_images(t_game *game);
+void	draw_map(t_game *game, t_assets assets);
 
-void	create_map(t_game *game)
+int	create_map(t_game *game)
 {
 	int	i;
 
@@ -23,7 +23,7 @@ void	create_map(t_game *game)
 	while ((size_t)i < ft_cnt_row(game->map.body))
 	{
 		if (ft_strlen(game->map.body[i]) != ft_cnt_col(game->map.body))
-			exit_error_game(game, "Error\nInvalid map\n");
+			return (put_error(ERR_INVALID_MAP), 1);
 		i++;
 	}
 	game->map.width = ft_cnt_col(game->map.body);
@@ -31,8 +31,9 @@ void	create_map(t_game *game)
 	game->win = mlx_new_window(game->mlx, game->map.width * TILE_SIZE,
 			game->map.height * TILE_SIZE, "so_long");
 	if (!game->win)
-		exit_error_game(game, "Error\nFailed to create window\n");
-	game->map.assets = set_images(game);
+		return (put_error(ERR_CREATE_WINDOW), 1);
+	if (set_images(game))
+		return (1);
 	draw_map(game, game->map.assets);
 	i = 0;
 	while (i < game->map.height)
@@ -41,29 +42,29 @@ void	create_map(t_game *game)
 				COLLECTIBLE);
 		i++;
 	}
+	return (0);
 }
 
-t_assets	set_images(t_game *game)
+int	set_images(t_game *game)
 {
 	t_position	ptrs;
-	t_assets	assets;
 
-	assets.wall = set_image(game, WALL_PATH, &ptrs);
-	if (!assets.wall)
-		exit_error_game(game, "Error\nFailed to set wall image\n");
-	assets.floor = set_image(game, FLOOR_PATH, &ptrs);
-	if (!assets.floor)
-		exit_error_game(game, "Error\nFailed to set floor image\n");
-	assets.player = set_image(game, PLAYER_PATH, &ptrs);
-	if (!assets.player)
-		exit_error_game(game, "Error\nFailed to set player image\n");
-	assets.goal = set_image(game, GOAL_PATH, &ptrs);
-	if (!assets.goal)
-		exit_error_game(game, "Error\nFailed to set goal image\n");
-	assets.collectible = set_image(game, COLLECTIBLE_PATH, &ptrs);
-	if (!assets.collectible)
-		exit_error_game(game, "Error\nFailed to set collectible image\n");
-	return (assets);
+	game->map.assets.wall = set_image(game, WALL_PATH, &ptrs);
+	if (!game->map.assets.wall)
+		return (put_error(ERR_SET_WALL), 1);
+	game->map.assets.floor = set_image(game, FLOOR_PATH, &ptrs);
+	if (!game->map.assets.floor)
+		return (put_error(ERR_SET_FLOOR), 1);
+	game->map.assets.player = set_image(game, PLAYER_PATH, &ptrs);
+	if (!game->map.assets.player)
+		return (put_error(ERR_SET_PLAYER), 1);
+	game->map.assets.goal = set_image(game, GOAL_PATH, &ptrs);
+	if (!game->map.assets.goal)
+		return (put_error(ERR_SET_GOAL), 1);
+	game->map.assets.collectible = set_image(game, COLLECTIBLE_PATH, &ptrs);
+	if (!game->map.assets.collectible)
+		return (put_error(ERR_SET_COLLECT), 1);
+	return (0);
 }
 
 void	draw_map(t_game *game, t_assets assets)

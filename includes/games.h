@@ -12,12 +12,12 @@
 
 #ifndef GAMES_H
 # define GAMES_H
-# include "libft.h"
+# include "error_manage.h"
 # include "mlx.h"
 # include "struct.h"
+# include "utils.h"
 # include <fcntl.h>
 # include <stdio.h>
-# include <stdlib.h>
 # define TILE_SIZE 128
 # define WALL '1'
 # define FLOOR '0'
@@ -39,25 +39,22 @@
 # define GOAL_PATH "./assets/goal/goal.xpm"
 # define COLLECTIBLE_PATH "./assets/collect/collect.xpm"
 
-// utils/put_error.c
-void	put_error(char *message);
-// init/init.c
+// exit.c
 void	exit_game(t_game *game);
 int		exit_success_game(t_game *game);
 int		exit_failure_game(t_game *game);
-int		exit_error_game(t_game *game, char *message);
 void	free_map(char **map);
 // init/create_map.c
 void	*set_image(t_game *game, char *path, t_position *ptrs);
 void	draw_image(t_game *game, t_position pos, void *img);
-void	create_map(t_game *game);
+int		create_map(t_game *game);
 char	**read_map(char *filename);
 char	*get_next_line(int fd);
 // inir/is_invalid_map.c
 int		is_invalid_map(t_game *game, char **map);
 // set_player.c
-void	set_player(t_game *game);
-void	set_goal(t_game *game);
+int		set_player(t_game *game);
+int		set_goal(t_game *game);
 // player/hooks.c
 void	set_hooks(t_game *game);
 // action_check.c

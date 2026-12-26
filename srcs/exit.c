@@ -54,13 +54,6 @@ int	exit_failure_game(t_game *game)
 	exit(EXIT_SUCCESS);
 }
 
-int	exit_error_game(t_game *game, char *message)
-{
-	put_error(message);
-	exit_game(game);
-	exit(EXIT_FAILURE);
-}
-
 void	free_map(char **map)
 {
 	int	i;

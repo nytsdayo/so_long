@@ -12,7 +12,7 @@
 
 #include "games.h"
 
-void	set_player(t_game *game)
+int	set_player(t_game *game)
 {
 	t_position	map_pos;
 
@@ -26,7 +26,7 @@ void	set_player(t_game *game)
 			if (game->map.body[map_pos.y][map_pos.x] == PLAYER)
 			{
 				if (game->player.point.x != 0 || game->player.point.y != 0)
-					exit_error_game(game, "Multiple players");
+					return (put_error(ERR_MULTI_PLAYER), 1);
 				game->player.point = (t_position){map_pos.x, map_pos.y};
 				game->player.asset = game->map.assets.player;
 				game->player.cnt_collectibles = 0;
@@ -37,10 +37,11 @@ void	set_player(t_game *game)
 		map_pos.y++;
 	}
 	if (game->player.point.x == 0 && game->player.point.y == 0)
-		exit_error_game(game, "Error\nPlayer not found\n");
+		return (put_error(ERR_NO_PLAYER), 1);
+	return (0);
 }
 
-void	set_goal(t_game *game)
+int	set_goal(t_game *game)
 {
 	t_position	map_pos;
 	int			flag;
@@ -56,7 +57,7 @@ void	set_goal(t_game *game)
 			if (game->map.body[map_pos.y][map_pos.x] == GOAL)
 			{
 				if (flag)
-					exit_error_game(game, "Multiple goals");
+					return (put_error(ERR_MULTI_GOAL), 1);
 				game->goal.point = (t_position){map_pos.x, map_pos.y};
 				game->goal.asset = game->map.assets.goal;
 				flag = 1;
@@ -66,5 +67,6 @@ void	set_goal(t_game *game)
 		map_pos.y++;
 	}
 	if (!flag)
-		exit_error_game(game, "Error\nGoal not found\n");
+		return (put_error(ERR_NO_GOAL), 1);
+	return (0);
 }
